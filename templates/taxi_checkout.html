@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Taxi Payment - HotelEase</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/payment_styles.css') }}" />
+
+  <!-- QR Code Library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+
+  <!-- JS -->
+  <script src="{{ url_for('static', filename='js/payment_js.js') }}" defer></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="{{ url_for('dashboard') }}" class="nav-logo">HotelEase</a>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('dashboard') }}">Home</a></li>
+        <li><a href="{{ url_for('hotel_booking') }}">Hotel Booking</a></li>
+        <li><a href="{{ url_for('taxi_booking') }}">Taxi Booking</a></li>
+        <li><a href="{{ url_for('tourist_guide') }}">Tourist Guide</a></li>
+        <li><a href="{{ url_for('nearby_places') }}">Nearby Places</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>🚖 Taxi Payment</h1>
+
+    <section class="payment-summary">
+      <h2>Booking Summary</h2>
+      <p><strong>Service:</strong> Taxi Booking</p>
+      <p><strong>Customer:</strong> {{ booking.customer_name }}</p>
+      <p><strong>From:</strong> {{ booking.pickup_address }}</p>
+      <p><strong>To:</strong> {{ booking.drop_address }}</p>
+      <p><strong>Car Type:</strong> {{ booking.car_type.title() }}</p>
+      <p><strong>Distance:</strong> {{ booking.distance }} km</p>
+      <p><strong>Mobile:</strong> {{ booking.customer_mobile }}</p>
+      <p><strong>Amount:</strong> ₹{{ booking.amount }}</p>
+      <p><strong>Booking ID:</strong> <span id="bookingId">TX{{ range(10000, 99999) | random }}</span></p>
+    </section>
+
+    <!-- Payment Methods -->
+    <div class="payment-methods">
+      <div class="method-tabs">
+        <button class="method-tab active" id="cardTab" onclick="showPaymentMethod('card')">💳 Card Payment</button>
+        <button class="method-tab" id="qrTab" onclick="showPaymentMethod('qr')">📱 Scan & Pay</button>
+      </div>
+
+      <!-- Card Payment Form -->
+      <section class="payment-form-section" id="cardPayment">
+        <h2>Payment Details</h2>
+        <form method="POST" action="{{ url_for('taxi_payment_success') }}">
+          <input type="hidden" name="service" value="taxi">
+          <input type="hidden" name="customerName" value="{{ booking.customer_name }}">
+          <input type="hidden" name="amount" value="{{ booking.amount }}">
+          <input type="hidden" name="carType" value="{{ booking.car_type }}">
+          <input type="hidden" name="distance" value="{{ booking.distance }}">
+
+          <label for="fullName">Cardholder Name</label>
+          <input type="text" name="fullName" required placeholder="Enter cardholder name" value="{{ booking.customer_name }}">
+
+          <label for="email">Email</label>
+          <input type="email" name="email" required placeholder="Enter your email" value="{{ booking.customer_email }}">
+
+          <label for="cardNumber">Card Number</label>
+          <input type="text" name="cardNumber" required placeholder="1234 5678 9012 3456" maxlength="19">
+
+          <div class="card-details-row">
+            <div>
+              <label for="expiryDate">Expiry Date</label>
+              <input type="text" name="expiryDate" required placeholder="MM/YY" maxlength="5">
+            </div>
+            <div>
+              <label for="cvv">CVV</label>
+              <input type="password" name="cvv" required placeholder="123" maxlength="4">
+            </div>
+          </div>
+
+          <button type="submit" class="pay-btn">💳 Pay ₹{{ booking.amount }}</button>
+        </form>
+      </section>
+
+      <!-- QR Code Payment -->
+      <section class="qr-payment-section" id="qrPayment" style="display: none;">
+        <h2>📱 Scan & Pay</h2>
+        <div class="qr-container">
+          <div class="qr-code-wrapper">
+            <canvas id="qrCode"></canvas>
+            <div class="qr-amount">₹{{ booking.amount }}</div>
+          </div>
+
+          <div class="qr-instructions">
+            <h3>How to Pay:</h3>
+            <ol>
+              <li>📱 Open any UPI app (PhonePe, GooglePay, Paytm, etc.)</li>
+              <li>📷 Scan the QR code above</li>
+              <li>💰 Verify amount: ₹{{ booking.amount }}</li>
+              <li>🔐 Complete payment using your UPI PIN</li>
+              <li>✅ Click "Payment Done" button below</li>
+            </ol>
+
+            <div class="qr-details">
+              <p><strong>Merchant:</strong> HotelEase Taxi</p>
+              <p><strong>Customer:</strong> {{ booking.customer_name }}</p>
+              <p><strong>Car Type:</strong> {{ booking.car_type.title() }}</p>
+              <p><strong>Amount:</strong> ₹{{ booking.amount }}</p>
+              <p><strong>Transaction ID:</strong> <span id="transactionId">TXN{{ range(100000, 999999) | random }}</span></p>
+            </div>
+
+            <form method="POST" action="{{ url_for('taxi_payment_success') }}" id="qrPaymentForm">
+              <input type="hidden" name="service" value="taxi">
+              <input type="hidden" name="customerName" value="{{ booking.customer_name }}">
+              <input type="hidden" name="amount" value="{{ booking.amount }}">
+              <input type="hidden" name="carType" value="{{ booking.car_type }}">
+              <input type="hidden" name="distance" value="{{ booking.distance }}">
+              <input type="hidden" name="fullName" value="{{ booking.customer_name }}">
+              <input type="hidden" name="paymentMethod" value="QR">
+              <input type="hidden" name="transactionId" value="" id="hiddenTransactionId">
+
+              <button type="submit" class="pay-btn qr-pay-btn">✅ Payment Done</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+</body>
+</html>

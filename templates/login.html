@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login - HotelEase</title>
+    <!-- Link CSS via Flask static folder -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login_styles.css') }}" />
+    <!-- Link JS via Flask static folder -->
+    <script src="{{ url_for('static', filename='js/login_js.js') }}" defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="image-section" role="img" aria-label="Hotel background image">
+            <!-- You can set background-image via CSS -->
+        </div>
+
+        <div class="login-box" role="main">
+            <!-- Link to homepage -->
+            <div style="text-align:right; margin-bottom:15px;">
+                <a href="{{ url_for('home') }}" class="back-home-link">&larr; Back to Home</a>
+            </div>
+
+            <!-- Removed the Sign Up button/link here as requested -->
+
+            <div class="success-message" id="signupSuccessMessage">Signup successful! Please log in.</div>
+
+            <h2>Login</h2>
+            <input type="text" id="username" name="username" placeholder="Username or Email" aria-label="Username or Email" required />
+            <input type="password" id="password" name="password" placeholder="Password" aria-label="Password" required />
+            <button id="loginBtn" type="button">Login</button>
+
+            <div class="success-message" id="loginSuccess">Login successful! Redirecting...</div>
+
+            <div class="link"><a href="#" id="forgotPasswordLink">Forgot Password?</a></div>
+            <div class="link">New user? <a href="{{ url_for('signup') }}">Sign Up</a></div>
+
+            <div class="otp-box" id="otpBox" aria-live="polite">
+                <input type="email" id="email" name="email" placeholder="Enter your registered email" aria-label="Registered Email" />
+                <button id="sendOTPBtn" type="button">Send OTP</button>
+                <input type="text" id="otp" name="otp" placeholder="Enter OTP" aria-label="OTP" />
+                <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password" aria-label="New Password" />
+                <button id="resetPasswordBtn" type="button">Reset Password</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

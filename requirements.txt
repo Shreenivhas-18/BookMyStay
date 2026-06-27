@@ -1,0 +1,15 @@
+Flask==3.1.0
+Jinja2==3.1.5
+Werkzeug==3.1.3
+itsdangerous>=2.2
+MarkupSafe==2.1.5
+
+# other packages as before...
+Flask-Login==0.6.3
+Flask-Mail==0.10.0
+Flask-WTF==1.2.2
+Flask-SQLAlchemy==3.1.1
+mysqlclient==2.2.4
+requests==2.32.3
+nltk==3.9.1
+openai==1.46.0

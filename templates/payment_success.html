@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Thank You! - HotelEase</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/payment_styles.css') }}">
+  <style>
+    .success-modal {
+      max-width: 450px;
+      margin: 60px auto 0;
+      background: #f9f9f9;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.16), 0 2px 4px rgba(0,0,0,0.12);
+      padding: 36px 32px 32px 32px;
+      text-align: center;
+      border-top: 8px solid #007BFF;
+      position: relative;
+      animation: pop-in 0.4s cubic-bezier(.56,2.1,.52,.99);
+    }
+    @keyframes pop-in {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .success-icon {
+      font-size: 54px;
+      color: #35bb50;
+      margin-bottom: 20px;
+    }
+    .success-modal h2 {
+      font-size: 2rem;
+      margin: 0 0 12px 0;
+      color: #1a1a2e;
+    }
+    .success-modal p {
+      font-size: 1.1rem;
+      color: #444;
+      margin: 10px 0 0 0;
+    }
+    .go-dashboard {
+      margin-top: 32px;
+      padding: 12px 28px;
+      background: #007BFF;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.18s;
+    }
+    .go-dashboard:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="{{ url_for('dashboard') }}" class="nav-logo">HotelEase</a>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('dashboard') }}">Home</a></li>
+        <li><a href="{{ url_for('hotel_booking') }}">Hotel Booking</a></li>
+        <li><a href="{{ url_for('taxi_booking') }}">Taxi Booking</a></li>
+        <li><a href="{{ url_for('tourist_guide') }}">Tourist Guide</a></li>
+        <li><a href="{{ url_for('nearby_places') }}">Nearby Places</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="success-modal" role="alertdialog" aria-live="assertive">
+    <div class="success-icon">🎉</div>
+    <h2>Thank You for Booking!</h2>
+    <p>
+      <b>{{ full_name|e }}</b>, your booking at <b>{{ hotel|e }}</b> is confirmed.<br>
+      Total paid: <b>₹{{ amount }}</b>
+    </p>
+    <p>We look forward to hosting you with HotelEase. A confirmation has been sent to your email.</p>
+    <a href="{{ url_for('dashboard') }}" class="go-dashboard">Back to Dashboard</a>
+  </div>
+</body>
+</html>

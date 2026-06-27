@@ -1,0 +1,133 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6f9;
+}
+
+header {
+    background-color: #003366;
+    padding: 20px 40px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+nav {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-link {
+    background: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #003366;
+    font-weight: 600;
+    transition: 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.nav-link:hover {
+    background-color: #ffcc00;
+    color: #003366;
+}
+
+.hero {
+    padding: 80px 40px;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 36px;
+    color: #003366;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #555;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.feature-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px;
+}
+
+.feature-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 280px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card img {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+.feature-card h3 {
+    color: #003366;
+    margin-top: 15px;
+}
+
+.reviews-section {
+    background-color: #fff;
+    padding: 40px;
+    margin: 0 40px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.reviews-section h2 {
+    text-align: center;
+    color: #003366;
+    margin-bottom: 30px;
+}
+
+.review {
+    margin-bottom: 25px;
+    padding: 20px;
+    border-left: 4px solid #ffcc00;
+    background: #f9f9f9;
+    border-radius: 6px;
+}
+
+.review p {
+    font-style: italic;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.review span {
+    display: block;
+    font-weight: bold;
+    color: #003366;
+}
+
+footer {
+    background-color: #003366;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}

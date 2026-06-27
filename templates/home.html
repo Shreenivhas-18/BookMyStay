@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>HotelEase - Home</title>
+    <!-- Use Flask's url_for to reference static files -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home_styles.css') }}" />
+    <script src="{{ url_for('static', filename='js/home_js.js') }}" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <div class="logo">HotelEase</div>
+        <div class="nav-buttons">
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('signup') }}">Sign Up</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>Welcome to HotelEase</h2>
+        <p>
+            HotelEase is a smart, AI-enhanced hotel management system designed to simplify hotel operations,
+            from room booking to guest services. Explore our intuitive interface, smart taxi booking,
+            AI-powered tourist guides, and more.
+        </p>
+    </section>
+
+    <section class="gallery">
+        <img src="https://source.unsplash.com/300x200/?hotel" alt="Hotel Image 1" />
+        <img src="https://source.unsplash.com/300x200/?resort" alt="Hotel Image 2" />
+        <img src="https://source.unsplash.com/300x200/?lobby" alt="Hotel Image 3" />
+    </section>
+
+    <section class="reviews">
+        <h3>What Our Guests Say</h3>
+        <div class="review-box">"Amazing stay! The room booking was seamless and the taxi service was spot on!" - Priya S.</div>
+        <div class="review-box">"Loved the AI tourist guide recommendations. Made my trip super easy." - John D.</div>
+        <div class="review-box">"Professional service and user-friendly interface." - Meena K.</div>
+    </section>
+
+    <section class="contact">
+        <h3>Contact Us</h3>
+        <p>Email: support@hotelease.com | Phone: +91 98765 43210</p>
+        <form id="contactForm">
+            <label>Your Name</label>
+            <input type="text" name="name" placeholder="Enter your name" required />
+            <label>Your Email</label>
+            <input type="email" name="email" placeholder="Enter your email" required />
+            <label>Your Message</label>
+            <textarea name="message" placeholder="Your feedback..." required></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+    <footer>
+        &copy; 2025 HotelEase. All rights reserved.
+    </footer>
+</body>
+</html>

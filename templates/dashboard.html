@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>HotelEase Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard_styles.css') }}" />
+    <script src="{{ url_for('static', filename='js/dashboard_js.js') }}" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+    <header>
+        <h1>HotelEase Dashboard</h1>
+        <nav>
+            <a class="nav-link" href="{{ url_for('hotel_booking') }}">Hotel Booking</a>
+            <a class="nav-link" href="{{ url_for('taxi_booking') }}">Taxi Booking</a>
+            <a class="nav-link" href="{{ url_for('tourist_guide') }}">Tourist Guide</a>
+            <a class="nav-link" href="{{ url_for('nearby_places') }}">Nearby Attractions</a>
+            <a class="nav-link" href="{{ url_for('top_hotels') }}">Top Hotels</a>
+            <a class="nav-link" href="{{ url_for('home') }}">Logout</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h2>Welcome to HotelEase</h2>
+        <p>Your personalized dashboard to book hotels, explore the city, get guided tours, and find nearby attractions with ease.</p>
+    </div>
+
+    <section class="feature-section">
+        <div class="feature-card">
+            <img src="https://source.unsplash.com/300x200/?hotel,room" alt="Hotel Room" />
+            <h3>Book Luxurious Hotels</h3>
+        </div>
+        <div class="feature-card">
+            <img src="https://source.unsplash.com/300x200/?taxi,travel" alt="Taxi" />
+            <h3>Instant Taxi Booking</h3>
+        </div>
+        <div class="feature-card">
+            <img src="https://source.unsplash.com/300x200/?guide,tour" alt="Guide" />
+            <h3>Smart Tourist Guides</h3>
+        </div>
+        <div class="feature-card">
+            <img src="https://source.unsplash.com/300x200/?sightseeing,place" alt="Sightseeing" />
+            <h3>Explore Attractions</h3>
+        </div>
+    </section>
+
+    <section class="reviews-section">
+        <h2>What Our Customers Say</h2>
+        <div class="review">
+            <p>"HotelEase made my vacation totally hassle-free! The taxi arrived on time and the guide was very friendly and informative."</p>
+            <span>– Aishwarya R., Mumbai</span>
+        </div>
+        <div class="review">
+            <p>"Loved the curated list of nearby attractions! I had no clue about these hidden gems before."</p>
+            <span>– Karan M., Delhi</span>
+        </div>
+        <div class="review">
+            <p>"I was impressed by the hotel options and the smooth booking process. Definitely using HotelEase again!"</p>
+            <span>– Priya S., Bengaluru</span>
+        </div>
+    </section>
+
+    <footer>
+        <p>Contact us: support@hotelease.com | +91-9876543210</p>
+        <p>&copy; 2025 HotelEase. All rights reserved.</p>
+    </footer>
+</body>
+</html>

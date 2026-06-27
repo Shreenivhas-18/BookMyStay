@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Taxi Booking - HotelEase</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/taxi_booking_styles.css') }}" />
+
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="{{ url_for('static', filename='js/taxi_booking_js.js') }}" defer></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="{{ url_for('dashboard') }}" class="nav-logo">HotelEase</a>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('dashboard') }}">Home</a></li>
+        <li><a href="{{ url_for('hotel_booking') }}">Hotel Booking</a></li>
+        <li><a href="{{ url_for('taxi_booking') }}" class="active">Taxi Booking</a></li>
+        <li><a href="{{ url_for('tourist_guide') }}">Tourist Guide</a></li>
+        <li><a href="{{ url_for('nearby_places') }}">Nearby Places</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Book Your Ride</h1>
+
+    <!-- Hero Section with Taxi Image -->
+    <div class="hero-section">
+      <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=80" alt="Professional taxi service" class="hero-image">
+      <div class="hero-overlay">
+        <h2>Comfortable & Reliable Transportation</h2>
+        <p>Choose your pickup and destination, select your car type, and ride with confidence</p>
+      </div>
+    </div>
+
+    <!-- Location Selection Section -->
+    <div class="location-section">
+      <h2>Select Your Journey</h2>
+
+      <div class="location-inputs">
+        <div class="location-input-group">
+          <label for="pickupLocation">📍 Pickup Location</label>
+          <div class="search-container">
+            <input type="text" id="pickupLocation" placeholder="Type pickup location and press Enter" />
+            <div class="search-suggestions" id="pickupSuggestions"></div>
+          </div>
+          <button type="button" id="useCurrentLocation" class="location-btn">📍 Use Current Location</button>
+        </div>
+
+        <div class="location-input-group">
+          <label for="dropLocation">🎯 Drop Location</label>
+          <div class="search-container">
+            <input type="text" id="dropLocation" placeholder="Type destination and press Enter" />
+            <div class="search-suggestions" id="dropSuggestions"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Container -->
+      <div class="map-container">
+        <div id="map" class="map"></div>
+        <div class="map-instructions">
+          <p><strong>How to select locations:</strong></p>
+          <p>🔍 Type location names in the boxes above and press Enter</p>
+          <p>📍 Click "Use Current Location" for pickup</p>
+          <p>🗺️ Or click directly on the map (blue = pickup, red = destination)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking Form Section -->
+    <div class="booking-section" id="bookingSection">
+      <h2>Complete Your Booking</h2>
+
+      <form id="taxiBookingForm" method="POST" action="{{ url_for('taxi_checkout') }}">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="customerName">Full Name *</label>
+            <input type="text" id="customerName" name="customerName" required placeholder="Enter your full name" />
+          </div>
+
+          <div class="form-group">
+            <label for="customerMobile">Mobile Number *</label>
+            <input type="tel" id="customerMobile" name="customerMobile" required placeholder="+91 9876543210" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="customerEmail">Email Address *</label>
+            <input type="email" id="customerEmail" name="customerEmail" required placeholder="your@email.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="carType">Car Type *</label>
+            <select id="carType" name="carType" required>
+              <option value="">Select Car Type</option>
+              <option value="hatchback" data-rate="12">🚗 Hatchback (₹12/km)</option>
+              <option value="sedan" data-rate="15">🚙 Sedan (₹15/km)</option>
+              <option value="suv" data-rate="20">🚐 SUV (₹20/km)</option>
+              <option value="premium" data-rate="25">🏎️ Premium (₹25/km)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Journey Summary -->
+        <div class="journey-summary" id="journeySummary" style="display: none;">
+          <h3>🛣️ Journey Summary</h3>
+          <div class="summary-details">
+            <div class="summary-item">
+              <span class="label">📍 From:</span>
+              <span id="fromDisplay">--</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">🎯 To:</span>
+              <span id="toDisplay">--</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">📏 Distance:</span>
+              <span id="distanceDisplay">-- km</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">💰 Estimated Fare:</span>
+              <span id="fareDisplay">₹ --</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">🚗 Car Type:</span>
+              <span id="carTypeDisplay">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden Fields -->
+        <input type="hidden" id="pickupCoords" name="pickupCoords" />
+        <input type="hidden" id="dropCoords" name="dropCoords" />
+        <input type="hidden" id="totalDistance" name="totalDistance" />
+        <input type="hidden" id="estimatedFare" name="estimatedFare" />
+        <input type="hidden" id="pickupAddress" name="pickupAddress" />
+        <input type="hidden" id="dropAddress" name="dropAddress" />
+
+        <button type="submit" class="book-taxi-btn" id="bookTaxiBtn" disabled>
+          <span class="btn-icon">🚖</span>
+          <span class="btn-text">Complete Details to Book</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Chatbot Button -->
+  <button class="chatbot-btn" title="Ask HotelEase AI" aria-label="Open Chatbot">💬</button>
+
+  <!-- Chatbot Popup -->
+  <div class="chatbot-popup" id="chatbotPopup" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="chatbot-header">
+      <h3>HotelEase Taxi Assistant</h3>
+      <button class="close-chatbot" id="closeChatbot" aria-label="Close Chatbot">&times;</button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite"></div>
+    <form id="chatbotForm" class="chatbot-form">
+      <input type="text" id="chatbotInput" placeholder="Ask about taxi booking..." autocomplete="off" require

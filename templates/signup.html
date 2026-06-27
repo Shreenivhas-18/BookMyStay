@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Sign Up - HotelEase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Link CSS through Flask static folder -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup_styles.css') }}" />
+
+    <!-- Link JS through Flask static folder -->
+    <script src="{{ url_for('static', filename='js/signup_js.js') }}" defer></script>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="signup-left" role="img" aria-label="Hotel and travel image">
+            <!-- Background image set via CSS -->
+        </div>
+        <div class="signup-right">
+            <form class="signup-form" id="signupForm" novalidate>
+                <div id="successBox" class="success-message">Signup successful! Redirecting to dashboard...</div>
+
+                <h2>Create Your Account</h2>
+
+                <input type="text" name="name" placeholder="Full Name" required aria-label="Full Name" />
+                <input type="text" name="username" placeholder="Preferred Username" required aria-label="Preferred Username" />
+                <input type="email" name="email" placeholder="Email Address" required aria-label="Email Address" />
+                <input type="tel" name="mobile" placeholder="Mobile Number" required aria-label="Mobile Number" />
+                <input type="password" name="password" placeholder="Password" required aria-label="Password" />
+                <input type="password" name="confirmPassword" placeholder="Confirm Password" required aria-label="Confirm Password" />
+                <input type="date" name="dob" required aria-label="Date of Birth" />
+
+                <select name="source" aria-label="How did you hear about us?">
+                    <option value="" selected>How did you hear about us? (optional)</option>
+                    <option value="google">Google</option>
+                    <option value="social">Social Media</option>
+                    <option value="friend">Friend or Family</option>
+                    <option value="ad">Online Advertisement</option>
+                </select>
+
+                <button type="submit">Sign Up</button>
+
+                <p class="note">
+                    Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

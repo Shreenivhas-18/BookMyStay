@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hotel Booking - HotelEase</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- CSS & JS via Flask static -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/hotel_booking_styles.css') }}" />
+  <script src="{{ url_for('static', filename='js/hotel_booking_js.js') }}" defer></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="{{ url_for('dashboard') }}" class="nav-logo">HotelEase</a>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('dashboard') }}">Home</a></li>
+        <li><a href="{{ url_for('hotel_booking') }}" class="active">Hotel Booking</a></li>
+        <li><a href="{{ url_for('taxi_booking') }}">Taxi Booking</a></li>
+        <li><a href="{{ url_for('tourist_guide') }}">Tourist Guide</a></li>
+        <li><a href="{{ url_for('nearby_places') }}">Nearby Places</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Book Luxurious Hotels</h1>
+
+    <!-- Filter Box -->
+    <div class="filter-box" role="region" aria-label="Hotel filters">
+      <input type="text" placeholder="Location" id="filterLocation" aria-label="Filter by location" />
+      <select id="filterPrice" aria-label="Filter by price range">
+        <option value="">Price Range</option>
+        <option value="low">₹1000 - ₹3000</option>
+        <option value="mid">₹3000 - ₹6000</option>
+        <option value="high">₹6000+</option>
+      </select>
+      <select id="filterStars" aria-label="Filter by star rating">
+        <option value="">Star Rating</option>
+        <option value="3">3 Star</option>
+        <option value="4">4 Star</option>
+        <option value="5">5 Star</option>
+      </select>
+      <select id="filterType" aria-label="Filter by type">
+        <option value="">Type</option>
+        <option value="lux">Luxurious</option>
+        <option value="budget">Budget</option>
+      </select>
+      <select id="filterFood" aria-label="Filter by food type">
+        <option value="veg">Veg</option>
+        <option value="nonveg">Non-Veg</option>
+        <option value="both">Both</option>
+      </select>
+    </div>
+
+    <!-- Hotels List -->
+    <div class="hotels" id="hotelsContainer" aria-live="polite" aria-atomic="true">
+      <!-- HOTEL CARD TEMPLATE:
+        data-food="veg"|"nonveg"|"both"
+      -->
+      <div class="hotel-card"
+           data-location="city"
+           data-price="mid"
+           data-stars="4"
+           data-type="lux"
+           data-food="both"
+           tabindex="0">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Royal Orchid hotel photo">
+        <h3>Royal Orchid</h3>
+        <div class="stars">⭐⭐⭐⭐</div>
+        <div class="description">Modern 4-star hotel with rooftop pool and great food.</div>
+        <div class="price">Avg Price: ₹4500/day</div>
+        <div class="nearby">Near: City Mall, Airport (5km)</div>
+        <div class="food-type">Food: Veg &amp; Non-Veg</div>
+        <button class="book-btn" aria-label="Book Royal Orchid">Book Now</button>
+      </div>
+
+      <div class="hotel-card"
+           data-location="beach"
+           data-price="high"
+           data-stars="5"
+           data-type="lux"
+           data-food="nonveg"
+           tabindex="0">
+        <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80" alt="Marriott Resort hotel photo">
+        <h3>Marriott Resort</h3>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <div class="description">Luxury beachside resort with spa and fine dining.</div>
+        <div class="price">Avg Price: ₹8500/day</div>
+        <div class="nearby">Near: Beach Viewpoint, Sea Market</div>
+        <div class="food-type">Food: Non-Veg</div>
+        <button class="book-btn" aria-label="Book Marriott Resort">Book Now</button>
+      </div>
+
+      <div class="hotel-card"
+           data-location="city"
+           data-price="low"
+           data-stars="3"
+           data-type="budget"
+           data-food="veg"
+           tabindex="0">
+        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=400&q=80" alt="Hotel Comfort Inn photo">
+        <h3>Hotel Comfort Inn</h3>
+        <div class="stars">⭐⭐⭐</div>
+        <div class="description">Affordable and cozy, perfect for business stays.</div>
+        <div class="price">Avg Price: ₹2500/day</div>
+        <div class="nearby">Near: Railway Station, Tech Park</div>
+        <div class="food-type">Food: Veg</div>
+        <button class="book-btn" aria-label="Book Hotel Comfort Inn">Book Now</button>
+      </div>
+
+      <div class="hotel-card"
+           data-location="city"
+           data-price="mid"
+           data-stars="4"
+           data-type="lux"
+           data-food="both"
+           tabindex="0">
+        <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=400&q=80" alt="City Lights Hotel photo">
+        <h3>City Lights Hotel</h3>
+        <div class="stars">⭐⭐⭐⭐</div>
+        <div class="description">Located in city center with easy metro access.</div>
+        <div class="price">Avg Price: ₹4000/day</div>
+        <div class="nearby">Near: Central Mall, Metro Station</div>
+        <div class="food-type">Food: Veg &amp; Non-Veg</div>
+        <button class="book-btn" aria-label="Book City Lights Hotel">Book Now</button>
+      </div>
+
+      <div class="hotel-card"
+           data-location="nature"
+           data-price="low"
+           data-stars="3"
+           data-type="withfood"
+           data-food="veg"
+           tabindex="0">
+        <img src="https://images.unsplash.com/photo-1424746219973-8fe3bd07d8e3?auto=format&fit=crop&w=400&q=80" alt="Green Palace hotel photo">
+        <h3>Green Palace</h3>
+        <div class="stars">⭐⭐⭐</div>
+        <div class="description">Eco-friendly hotel with organic food options.</div>
+        <div class="price">Avg Price: ₹3200/day</div>
+        <div class="nearby">Near: Botanical Garden, Nature Trail</div>
+        <div class="food-type">Food: Veg</div>
+        <button class="book-btn" aria-label="Book Green Palace">Book Now</button>
+      </div>
+
+      <!-- More demo hotels -->
+      <div class="hotel-card"
+           data-location="mountain"
+           data-price="mid"
+           data-stars="4"
+           data-type="lux"
+           data-food="both"
+           tabindex="0">
+        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80" alt="Peak View Retreat hotel photo">
+        <h3>Peak View Retreat</h3>
+        <div class="stars">⭐⭐⭐⭐</div>
+        <div class="description">Scenic mountain resort with hiking trails and spa.</div>
+        <div class="price">Avg Price: ₹5000/day</div>
+        <div class="nearby">Near: Mountain Base, National Park</div>
+        <div class="food-type">Food: Veg &amp; Non-Veg</div>
+        <button class="book-btn" aria-label="Book Peak View Retreat">Book Now</button>
+      </div>
+
+      <div class="hotel-card"
+           data-location="city"
+           data-price="high"
+           data-stars="5"
+           data-type="lux"
+           data-food="nonveg"
+           tabindex="0">
+        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Grand Palace Hotel photo">
+        <h3>Grand Palace Hotel</h3>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <div class="description">Iconic 5-star luxury hotel in the downtown business district.</div>
+        <div class="price">Avg Price: ₹9500/day</div>
+        <div class="nearby">Near: Central Business District, Convention Center</div>
+        <div class="food-type">Food: Non-Veg</div>
+        <button class="book-btn" aria-label="Book Grand Palace Hotel">Book Now</button>
+      </div>
+
+      <div class="hotel-card"
+           data-location="beach"
+           data-price="mid"
+           data-stars="4"
+           data-type="withfood"
+           data-food="both"
+           tabindex="0">
+        <img src="https://images.unsplash.com/photo-1416339306562-f3d12fefd36f?auto=format&fit=crop&w=400&q=80" alt="Seaside Bay Resort photo">
+        <h3>Seaside Bay Resort</h3>
+        <div class="stars">⭐⭐⭐⭐</div>
+        <div class="description">Beachfront hotel offering complimentary breakfast and sunset views.</div>
+        <div class="price">Avg Price: ₹5500/day</div>
+        <div class="nearby">Near: Beachside Market, Pier</div>
+        <div class="food-type">Food: Veg &amp; Non-Veg</div>
+        <button class="book-btn" aria-label="Book Seaside Bay Resort">Book Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chatbot Button -->
+  <button class="chatbot-btn" title="Ask HotelEase AI" aria-label="Open Chatbot">💬</button>
+
+  <!-- Chatbot Popup -->
+  <div class="chatbot-popup" id="chatbotPopup" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="chatbotTitle">
+    <div class="chatbot-header">
+      <h3 id="chatbotTitle">HotelEase Chatbot</h3>
+      <button class="close-chatbot" id="closeChatbot" aria-label="Close Chatbot">&times;</button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite"></div>
+    <form id="chatbotForm" class="chatbot-form" aria-label="Chat form">
+      <input type="text" id="chatbotInput" placeholder="Type your message..." autocomplete="off" required aria-required="true" />
+      <button type="submit" aria-label="Send message">Send</button>
+    </form>
+  </div>
+
+</body>
+</html>
